@@ -37,8 +37,8 @@ export const data = {
       title: "Weather App",
       description: "A weather application built with React.",
       demo: "https://frontend-mentor-kimsann.netlify.app/",
-      src_code: "https://github.com/username/weather",
-      tech: ["Javascript", "CSS", "HTML"],
+      src_code: "https://github.com/the-sann/frontendMentor-weather-app",
+      tech: ["Javascript", "CSS", "HTML", "Frontend Mentor"],
     },
   ],
   adminDashboard: [
