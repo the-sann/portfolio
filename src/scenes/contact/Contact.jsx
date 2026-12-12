@@ -44,53 +44,53 @@ function Contact() {
     }
   };
   return (
-    <div className="px-2 md:px-20 mt-24" id="contact">
-      <div className="flex flex-col justify-center items-center pt-20 pb-20">
-        <p className="text-4xl font-heading ">Contact</p>
-        <div className="w-20 h-1 bg-yellow-500 mt-3"></div>
+    <div className="mt-24 px-2 md:px-20" id="contact">
+      <div className="flex flex-col items-center justify-center pt-20 pb-20">
+        <p className="font-heading text-4xl">Contact</p>
+        <div className="mt-3 h-1 w-20 bg-yellow-500"></div>
       </div>
       <div className="flex justify-center">
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="flex justify-center flex-col gap-4 w-full max-w-3xl p-8  border border-gray-200 rounded-xl shadow-lg"
+          className="flex w-full max-w-3xl flex-col justify-center gap-4 rounded-xl border border-gray-200 p-8 shadow-lg"
         >
           {/* Name */}
-          <div className="flex gap-2 flex-col">
+          <div className="flex flex-col gap-2">
             <label htmlFor="">Name</label>
             <input
               {...register("name")}
               type="text"
-              className="border border-gray-300 rounded-md p-3"
+              className="rounded-md border border-gray-300 p-3"
             />
 
             <p className="text-red-400">{errors.name?.message}</p>
           </div>
           {/* email */}
-          <div className="flex gap-2 flex-col">
+          <div className="flex flex-col gap-2">
             <label htmlFor="">Email</label>
             <input
               type="email"
               {...register("email")}
-              className="border border-gray-300 rounded-md p-3"
+              className="rounded-md border border-gray-300 p-3"
             />
 
             <p className="text-red-400">{errors.email?.message}</p>
           </div>
           {/* message */}
-          <div className="flex gap-2 flex-col">
+          <div className="flex flex-col gap-2">
             <label htmlFor="">Message</label>
             <textarea
               {...register("message")}
               rows="4"
-              className="border border-gray-300 rounded-md p-3 resize-none focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              className="resize-none rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
             ></textarea>
             <p className="text-red-400">{errors.message?.message}</p>
           </div>
           {/* button submit */}
-          <div className="flex gap-2 flex-col mt-4">
+          <div className="mt-4 flex flex-col gap-2">
             <button
               type="submit"
-              className="cursor-pointer px-8 py-3 rounded-md border border-gray-300 hover:bg-yellow-500 hover:text-white transition"
+              className="cursor-pointer rounded-md border border-gray-300 px-8 py-3 transition hover:bg-yellow-500 hover:text-white"
             >
               Send Me
             </button>

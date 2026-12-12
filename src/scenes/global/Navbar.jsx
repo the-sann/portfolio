@@ -1,223 +1,111 @@
 import { HomeIcon } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
+const NAV_ITEMS = [
+  { label: "Home", to: "/", mobileIcon: <HomeIcon className="h-5 w-5" /> },
+  { label: "Experience", to: "/experience" },
+  { label: "Technology", to: "/technology", hideOnMobile: true },
+  { label: "Study", to: "/study" },
+  {
+    label: "Me",
+    to: "/about",
+    hideOnMobile: true,
+    dropdown: [
+      { label: "My Trip", to: "/#trip" },
+      { label: "Hobbies", to: "/#hobbies" },
+    ],
+  },
+];
+
+const linkClass =
+  "cursor-pointer rounded-2xl px-4 py-2 transition whitespace-nowrap";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const { pathname, hash } = useLocation();
 
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const isItemActive = (to) => {
+    if (to.startsWith("/#")) {
+      return pathname === "/" && hash === to.slice(1);
+    }
+    return pathname === to && !hash;
   };
 
   return (
     <>
+      {/* Desktop Floating Top Pill Navbar */}
       <nav
-        className="
-  font-heading
-  fixed
-  
-  left-0
-  w-full
-  z-50
-  hidden
-  gap-3
-  py-2
-  shadow-md
-
-
-  md:flex
-  md:flex-row
-  md:justify-center
-  md:gap-3
-  md:left-1/2
-  md:-translate-x-1/2
-  md:w-[600px]
-  md:rounded-full
-  md:border
-  md:shadow-xl
-  md:border-gray-200
-  md:transition
-"
+        aria-label="Primary Navigation"
+        className="font-heading fixed top-4 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-gray-200 bg-white/80 px-3 py-2 shadow-xl backdrop-blur-md transition md:flex"
       >
-        <a
-          href="/"
-          className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Home
-        </a>
+        {NAV_ITEMS.map((item) => {
+          const active = isItemActive(item.to);
+          const activeStyle = active
+            ? "bg-yellow-500 text-black font-medium"
+            : "text-gray-700 hover:bg-gray-200/80";
 
-        <Link
-          to="/technology"
-          className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Technology
-        </Link>
+          if (item.dropdown) {
+            return (
+              <div key={item.label} className="group relative">
+                <Link
+                  to={item.to}
+                  className={`inline-block ${linkClass} ${activeStyle}`}
+                >
+                  {item.label}
+                </Link>
 
-        <div className="relative group py-2">
-          <a
-            href="#about"
-            className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-          >
-            Me
-          </a>
+                <div className="invisible absolute top-full left-0 w-44 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                  <ul className="space-y-1 rounded-2xl border border-gray-200 bg-white p-2 shadow-xl">
+                    {item.dropdown.map((subItem) => (
+                      <li key={subItem.label}>
+                        <Link
+                          to={subItem.to}
+                          className="hover:text-secondary block rounded-xl px-3 py-2 transition hover:bg-gray-100"
+                        >
+                          {subItem.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          }
 
-          <div className="absolute top-full left-0 hidden group-hover:block  w-48  border transition border-gray-200 shadow-xl rounded-2xl p-4">
-            <ul className="space-y-2">
-              <li className="hover:text-secondary cursor-pointer transition">
-                My Trip
-              </li>
-              <li className="hover:text-secondary cursor-pointer transition">
-                Hobbies
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <a
-          href="#skill"
-          className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Skill
-        </a>
-
-        <a
-          href="#project"
-          className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Project
-        </a>
-
-        <a
-          href="#contact"
-          className="cursor-pointer px-5 py-2 rounded-2xl hover:bg-gray-200 transform transition"
-        >
-          Contact
-        </a>
+          return (
+            <Link
+              key={item.label}
+              to={item.to}
+              className={`${linkClass} ${activeStyle}`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
 
-      {/* Mobile hamburger */}
-      {/* <button
-        className="md:hidden text-black"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        ) : (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16m-7 6h7"
-            />
-          </svg>
-        )}
-      </button> */}
-
-      {/* Mobile navigation */}
-      {/* {isOpen && (
-        <div className="md:hidden flex flex-col mt-3 gap-4 px-8 py-4 shadow-lg text-xl">
-          <Link to="/" onClick={closeMenu}>
-            Home
-          </Link>
-
-          <Link to="/technology" onClick={closeMenu}>
-            Technology
-          </Link>
-
-          <Link to="/#about" onClick={closeMenu}>
-            Me
-          </Link>
-
-          <Link to="/#skill" onClick={closeMenu}>
-            Skill
-          </Link>
-
-          <Link to="/#project" onClick={closeMenu}>
-            Project
-          </Link>
-
-          <Link to="/#contact" onClick={closeMenu}>
-            Contact
-          </Link>
-        </div>
-      )} */}
-
+      {/* Mobile Bottom Floating Pill Navbar */}
       <nav
-        className="
-    font-heading
-    rounded-full
-    border
-    border-gray-200
-    shadow-xl
-    transition
-    fixed
-    bottom-4
-    inset-x-2
-    mx-auto
-    max-w-[500px]
-    z-[9999]
-    flex
-    items-center
-    justify-around
-    gap-3
-    py-2
-    px-2
-    shadow-md
-    bg-white
-    md:hidden
-  "
+        aria-label="Mobile Navigation"
+        className="font-heading fixed inset-x-3 bottom-4 z-50 mx-auto flex max-w-md items-center justify-around rounded-full border border-gray-200 bg-white/90 px-2 py-2 shadow-xl backdrop-blur-md md:hidden"
       >
-        <a
-          href="/"
-          className="px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          <HomeIcon />
-        </a>
+        {NAV_ITEMS.filter((item) => !item.hideOnMobile).map((item) => {
+          const active = isItemActive(item.to);
 
-        <a
-          href="#skill"
-          className="px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Skill
-        </a>
-
-        <a
-          href="#project"
-          className="px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Project
-        </a>
-
-        <a
-          href="#contact"
-          className="px-5 py-2 rounded-2xl hover:bg-gray-200 transition"
-        >
-          Contact
-        </a>
+          return (
+            <Link
+              key={item.label}
+              to={item.to}
+              aria-label={item.label}
+              className={`${linkClass} ${
+                active
+                  ? "bg-yellow-500 font-medium text-black"
+                  : "text-gray-700 hover:bg-gray-200/80"
+              }`}
+            >
+              {item.mobileIcon ?? item.label}
+            </Link>
+          );
+        })}
       </nav>
     </>
   );
