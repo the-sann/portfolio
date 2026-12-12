@@ -1,10 +1,9 @@
 import Contact from "../contact/Contact";
 
-import Skill from "../skill/Index";
 import LandingPage from "./LandingPage";
 
 import Navbar from "../global/Navbar";
-import Project from "../project";
+import Project from "../project/Project";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 const Home = () => {
