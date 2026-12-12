@@ -1,39 +1,38 @@
 import profile from "../../assets/6332449981536605368.jpg";
-import flowcvv3 from "../../assets/cv/flow-cv-v3.pdf";
 
 const LandingPage = () => {
   return (
-    <div className="pt-24 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-20 px-6">
+    <div className="mx-auto flex max-w-6xl flex-col items-center gap-20 px-6 pt-24 md:flex-row">
       {/* Profile Image */}
-      <div className="md:w-1/2 flex justify-end md:order-2">
+      <div className="flex justify-end md:order-2 md:w-1/2">
         <img
           src={profile}
           alt="Kimsann Mao"
-          className="shadow-lg w-64 h-64 rounded-full max-w-md object-cover"
+          className="h-64 w-64 max-w-md rounded-full object-cover shadow-lg"
         />
       </div>
 
       {/* Text Section */}
-      <div className="md:w-1/2 flex flex-col gap-4">
-        <p className="text-blue-500 font-semibold">Full-Stack Developer</p>
+      <div className="flex flex-col gap-4 md:w-1/2">
+        <p className="font-semibold text-blue-500">Full-Stack Developer</p>
 
-        <h1 className="text-4xl md:text-5xl font-bold font-heading">
+        <h1 className="font-heading text-4xl font-bold md:text-5xl">
           Hello, I'm Kimsann Mao
         </h1>
 
-        <p className="text-gray-600 leading-relaxed text-lg">
+        <p className="text-lg leading-relaxed text-gray-600">
           I am a junior full-stack developer passionate about building modern
           web applications. I started learning programming because I see the
           growing need for digital solutions in Cambodia. My goal is to help
           local businesses grow by creating professional websites and systems.
         </p>
 
-        <div className="grid grid-cols-1 items-center text-center md:grid-cols-3  gap-4 mt-4">
+        <div className="mt-4 grid grid-cols-1 items-center gap-4 text-center md:grid-cols-3">
           <a
-            href={flowcvv3}
+            href="https://flowcv.com/resume/cgslkhqtuuc1"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
+            className="rounded-lg bg-blue-500 px-6 py-2 text-white transition hover:bg-blue-600"
           >
             View CV
           </a>
@@ -41,13 +40,13 @@ const LandingPage = () => {
           <a
             href="https://github.com/SANN-py"
             target="_blank"
-            className="px-6 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition"
+            className="rounded-lg bg-black px-6 py-2 text-white transition hover:bg-gray-800"
           >
             GitHub
           </a>
           <a
             href="#about"
-            className="px-6 py-2 bg-red-500 hover:bg-red-400 text-white rounded-lg transition"
+            className="rounded-lg bg-red-500 px-6 py-2 text-white transition hover:bg-red-400"
           >
             About Me
           </a>
