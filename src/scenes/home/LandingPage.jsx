@@ -38,7 +38,7 @@ const LandingPage = () => {
           </a>
 
           <a
-            href="https://github.com/SANN-py"
+            href="https://github.com/the-sann?tab=repositories"
             target="_blank"
             className="rounded-lg bg-black px-6 py-2 text-white transition hover:bg-gray-800 dark:bg-gray-600"
           >
